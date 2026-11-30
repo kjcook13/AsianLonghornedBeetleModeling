@@ -1,0 +1,225 @@
+---
+title: "ALB Infestation Model"
+author: "Ethan Doherty and Keisha Cook"
+date: "2025-06-20"
+output: pdf_document
+---
+
+#######################################################################################
+############ Initialization ###########################################################
+#######################################################################################
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+## R Markdown
+
+This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
+
+When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
+
+-----------
+
+```{r Function Paths}
+
+# Get PROJECT_HOME from env, else use here() or getwd()
+if (Sys.getenv("PROJECT_HOME") != "") {
+  proj_root <- Sys.getenv("PROJECT_HOME")
+  msg <- "Using PROJECT_HOME from environment variable"
+} else if (requireNamespace("here", quietly = TRUE)) {
+  proj_root <- here::here()
+  msg <- "Using here::here() to detect project root"
+} else {
+  proj_root <- getwd()
+  msg <- "Using current working directory (getwd()) as project root"
+}
+
+func_dir <- file.path(proj_root, "Functions")
+
+# Confirm:
+cat(msg, "\n")
+cat("Project root is:     ", proj_root, "\n")
+cat("Functions folder is: ", func_dir, "\n")
+
+if (!dir.exists(func_dir)) {
+  stop("Functions folder does not exist: ", func_dir)
+}
+
+cat("Contents of Functions folder:\n")
+print(list.files(func_dir))
+```
+
+This section of Markdown is for creating your settings. Examine each carefully and make your selections for each option.
+
+```{r Config}
+CONFIG <- list(
+
+  # Optional suffix appended to output filenames
+  PREFIX = "",
+
+  # Set the seed for reproducibility
+  USE_FIXED_SEED = FALSE,
+  RNG_SEED = 12345,
+
+  # Select a state dataset, Options: "MA" "NY" "OH" "SC" "NC"
+  STATECALL = "NC",
+
+  # Specify DBH input units: TRUE = centimeters, FALSE = inches
+  DBH_CM = FALSE,
+
+  # Set expected ALB generation time (years, whole numbers)
+  GENERATION_TIME = 1,
+
+  # Snapshot controls
+  SNAPSHOT = FALSE,
+  # Options: any combination of red, green, purple, and removed
+  DISPLAY_TREE_COLORS = c("red", "purple"), # Order of colors determines draw order
+  ZOOM_MODE = "dynamic", # Options: "static", "dynamic"
+
+  # Compute Dahl Lambda?
+  DAHL_LAMBDA = FALSE,
+
+  # Recalculate References
+  RECALCULATE_SP_LOOKUP = FALSE,
+  RECALCULATE_DBH_LOOKUP = FALSE,
+  RECALCULATE_NEAREST_NEIGHBOR = FALSE,
+
+  # Use different state references?
+  USE_DIFFERENT_STATE_SELECTION = TRUE,
+
+  # If USE_DIFFERENT_STATE_SELECTION = TRUE, select state per analysis
+  STATECALL_DBH_LOOKUP = "MA",
+  STATECALL_SP_LOOKUP = "MA",
+  STATECALL_NEAREST_NEIGHBOR = "MA",
+
+  # Proximity matrix calculation: expressed in KM
+  RADIUS1 = 0.6096, # 2000 ft expressed in KM
+  RADIUS2 = 0.3048, # 1000 ft expressed in KM
+  SURVEYRADIUS = 0.3048, # Survey radius in KM
+
+  # Use BeetlesPresent or BeetlesPresentFirstYear in Simulation
+  USE_FIRST_YEAR_FLAG = FALSE,
+
+  # Parallel execution
+  RUN_PARALLEL = TRUE,
+  LOOP_COUNT = 12,
+  # Plotting if RUN_PARALLEL = TRUE; Options: All, Detection, Removal
+  PLOT_METHOD = "Detection",
+
+  # Detection settings
+  DETECTION_COUNT = c(0), # Detection events per tick
+  DETECTION_RATE = 1.0, # Detection probability, between 0 and 1
+  # Detection Count List if RUN_PARALLEL = TRUE
+  DETECTION_COUNTS_LIST = c(0,0,0,0,0,0,0,0,0,0,0,0),
+
+  # Removal settings
+  REMOVAL_COUNT = c(0),
+  REMOVAL_PREFERENCE = "infestation density", # Options: "infestation density", "cost", "random"
+  # Removal Count List if RUN_PARALLEL = TRUE
+  REMOVAL_COUNTS_LIST = c(0,0,0,0,0,0,0,0,0,0,0,0),
+
+  # Simulation length
+  MAX_TICKS = 30,
+
+  # Output settings
+  SAVE_SUMMARY_CSV = TRUE,
+  LOG_INFESTED_RECORDS = FALSE,
+  SAVE_INFESTED_CSV = FALSE,
+  SAVE_INFESTED_TREE_LOCATIONS_RDS = TRUE,
+  SAVE_TREE_HANDLING_RDS = FALSE,
+  SAVE_EXCEL_WORKBOOK = FALSE,
+  SAVE_PLOTS_PDF = TRUE,
+
+  # Output format: "csv" or "rds"
+  OUTPUT_FORMAT = "csv"
+)
+
+# Unpack Config
+list2env(CONFIG, envir = .GlobalEnv)
+
+# Prefix helper
+add_prefix <- function(filename, prefix = CONFIG$PREFIX) {
+  p <- tryCatch(as.character(prefix)[1], error = function(e) "")
+  if (is.na(p) || !nzchar(p)) return(filename)
+  paste0(p, "_", filename)
+}
+
+```
+
+This chunk sets up directories, loads the needed R packages, and implements your configuration settings.
+
+```{r Initialization}
+
+source(file.path(func_dir, "Initialize.R"))
+
+```
+
+This chunk prepares your data for processing by the other functions.
+
+Your data must already...
+
+1. Be placed in the "Data" folder
+2. Include the following columns:
+  a.
+
+```{r Preprocessing}
+
+source(file.path(func_dir, "Preprocessing.R"))
+
+```
+
+This function calculates the probability of tree infestation as a function of the diameter at breast height (DBH). This is then converted into a look-up table for quick usage by the simulation.
+
+```{r DBH Calculation}
+
+source(file.path(func_dir, "DBHLookUpCalculator.R"))
+
+```
+
+This function calculates the number of infestation per unit area, using Radius 2. This is used for analysis by the SP score calculator. The Dahl version uses MCMC to improve lambda accuracy.
+
+```{r Lambda Calculation}
+
+source(file.path(func_dir, "LambdaCalculator.R"))
+
+if (isTRUE(CONFIG$DAHL_LAMBDA)) {
+  source(file.path(func_dir, "DahlLambdaCalculator.R"))
+}
+
+```
+
+This function calculates the probability of tree infestation as a function of source pressure. This is then converted into a look-up table for quick usage by the simulation.
+
+```{r SP Calculation}
+
+source(file.path(func_dir, "SPLookUpCalculator.R"))
+
+```
+
+This function calculates the probability of tree infestation as a function of its nearest infested neighbor. This is converted into a curve for use by the simulation.
+
+```{r NN Calculation}
+
+source(file.path(func_dir, "NearestNeighborCalculation.R"))
+
+```
+
+This creates list of trees and their neighbors within Radius1 and Radius 2. This is used to:
+
+1. Quickly identify trees at risk should one tree become infested
+2. To group trees into "survey sites" and "removal groups"
+
+```{r PM Calculation}
+
+source(file.path(func_dir, "ProxMatrix.R"))
+
+```
+
+This is the main simulation which infests trees, surveys trees, and removes trees.
+
+```{r Simulation}
+
+source(file.path(func_dir, "ALB_ABM.R"))
+
+```
