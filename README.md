@@ -26,23 +26,10 @@ This novel application was developed for field scientists visualize ALB infestat
     5.	Run “DBH” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
     6.	Run “Nearest Neighbor” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
     7.	Run "Build neighbor indexes" by selecting "Build neighbor indexes".
-5.	Proceed to the next tab, “Run Simulation”
-
-
-______EDITING IN PROGRESS______
-    1.	Set the length of your simulation in years. 
-    2.	Set the yearly output plots, as Static (x and y axis are set to one length for all plots over each year) or Dynamic (x and y axis lengths change by zooming in and out at each year).
-    3.	Set Beetle generation time (1-3 years).
-    4.	Set Survey Events per Year. 
-    5.	Set Detection Rate per Survey.
-    6.	Set Survey Radius (kilometers).
-    7.	Set Removal Preference to 1) infestation density, 2) cost, or 3) random.
-    8.	Set Removal Events per Year
-6.	Proceed by clicking on “Generate Proximity Matrix”. Click "Ok" when the procesing pop-up appears, then wait until the completion pop-up appears. Select "Run/Confirm Proximity Matrices" to save the information for use in later steps. Wait until the completion pop-up appears.  
-7.	Proceed by clicking the “Run Simulation” button.
-8.	Proceed to the next tab, “Visualize Simulation Results”.
-    1.	Select “Generate Visualization Plots”. The output plots from the simulation will appear in this window. The user may also download the figures.
-
+5. Proceed to the next tab, “Run Simulation”.
+6. Set the length of your simulation in years. Choose the number of full simulations you would like to run, "Number of Independent Simulations". Set Beetle generation time (1-3 years). If you would like to set a seed, enter any number into the "Random Seed". Set the number of Survey Events per Year. Set the Detection Rate per Survey. Set the number of Removal Events per Year. Set Removal Preference to 1) infestation density, 2) cost, or 3) random. If you want to see how the simulation progresses at each time step, check the box for "Keep annual tree snapshots".
+7. Run Simulation!
+8. Proceed to the next tab, "Results" to view and download all desired outputs. 
 
 
 Example output figures can be found in the "Output Examples" folder of the repository.
