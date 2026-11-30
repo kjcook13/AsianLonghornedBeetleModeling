@@ -14,11 +14,23 @@ This novel application was developed for field scientists visualize ALB infestat
 
 ## Step-By-Step Application Instructions
 1.  Download the ZIP folder containing the application codes. The ZIP folder is located in the subfolder in this repository called "R Codes". Once downloaded, unzip the folder. Double click on the R file called "app.R". The code will open in RStudio.
+![tree data tab](Images/Run%20App.png)
+
 2.  In the top right corner of the code block, click "Run App". The application will appear in a new window. Application instructions can be found on the "Getting started" tab of the application.
+
+ ![Getting started tab](Images/Getting%20Started.png)
+
 3.  Proceed to the tab, "Tree data".
    1. Upload CSV dataset. Select the units. Select "Process tree data". Check the image to the right to ensure that the uploaded data is correct. Download the updated CSV.
    2. "BeetlesPresentFirstYear"? Select "Seed from BeetlesPresentFirstYear" only when your file includes the first-year infestation field.
    3. For visualizations on the results page, choose the background type. This allows user to view the simulations overlaid on GIS images.
+
+ ![tree data tab](Images/read%20data.png)
+ 
+ ![tree data tab](Images/input%20data%20table.png)
+
+ ![tree data tab](Images/gis%20option.png)
+
 4. Proceed to the tab, "Prepare model inputs".
     1.	Set the large and small radii, and the survey radius.
     2.	Run “Spatial analysis” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
@@ -26,13 +38,29 @@ This novel application was developed for field scientists visualize ALB infestat
     5.	Run “DBH” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
     6.	Run “Nearest Neighbor” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
     7.	Run "Build neighbor indexes" by selecting "Build neighbor indexes".
+
+ ![tree data tab](Images/Spatial%20Settings.png)
+
+  ![tree data tab](Images/Analyses.png)
+
 5. Proceed to the next tab, “Run Simulation”.
+
 6. Set the length of your simulation in years. Choose the number of full simulations you would like to run, "Number of Independent Simulations". Set Beetle generation time (1-3 years). If you would like to set a seed, enter any number into the "Random Seed". Set the number of Survey Events per Year. Set the Detection Rate per Survey. Set the number of Removal Events per Year. Set Removal Preference to 1) infestation density, 2) cost, or 3) random. If you want to see how the simulation progresses at each time step, check the box for "Keep annual tree snapshots".
+
+ ![tree data tab](Images/Simulation%20Inputs.png)
+
 7. Run Simulation!
+
 8. Proceed to the next tab, "Results" to view and download all desired outputs. 
 
+![tree data tab](Images/example%20outputs.png)
 
-Example output figures can be found in the "Output Examples" folder of the repository.
+![tree data tab](Images/example%20year%20result.png)
+
+![tree data tab](Images/download%20results.png)
+
+![tree data tab](Images/example%20result%20table.png)
+
 
 # Information about the background codes included in the Zip folder.
 The R codes for each function file can be found in the ZIP folder of this repository "R Codes" folder. Below you will find the instructions for running the individual R codes without using the application. The codes are listed and explained in order of use.
