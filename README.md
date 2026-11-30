@@ -1,8 +1,8 @@
 # Asian Longhorned Beetle Infestation Modeling
-Asian Longhorned Beetle (ALB) infestation modeling via Agent Based Models
+Asian Longhorned Beetle (ALB) infestation modeling
 
-Paper Abstract: 
-The Asian longhorned beetle (Anoplophora glabripennis; ALB) is an invasive tree pest in urban and peri-urban forests in both North America and Europe. This pest requires active management, as ALB damage typically leads to tree mortality and potentially dangerous situations resulting from limb breakage and falling host trees. Effective management programs require an understanding of how invasive species spread and how their spread is altered by management practices. To that end, we developed a spatially explicit agent-based model in which we simulate the spread of ALB through probabilistic functions, and simulate management scenarios. The probability of ALB spread was calculated as a function of the host trees’ diameter at breast height, source pressure from neighboring infestations, and the distance from a potential host to the nearest infested host. Management strategies were configured based on stakeholder input and calibrated parameters via history matching. Simulated outputs of the number of detected infestations per year, and the number of removed trees per year, were compared to the observed data. Model accuracy varied among the four states used in this study, with observed annual counts falling within the 10–90% posterior predictive interval for most years in Massachusetts and New York, but a lower percent coverage in Ohio. The model showed promise as a useful tool for predicting invasive species’ populations and as part of a comprehensive ALB management strategy.
+Abstract:
+Managing Asian longhorned beetle (Anoplophora glabripennis; ALB) infestations is a priority in both North America and Europe. Damage and decay in infested trees can cause dangerous limb breakage and tree failure. We investigated management scenarios for reducing ALB spread in forests in Massachusetts, Ohio, New York, and South Carolina, U.S. We developed a data-driven spatial model of infested tree populations using USDA-APHIS field data collected in each state. The model simulated infestations and projected future spread. Calibrated simulations agreed strongly with field observations, particularly in Massachusetts and New York, where the 10th–90th percentile simulation intervals covered nearly all observed years. Distance to the nearest infested neighbor strongly influenced whether a tree became infested, while tree size and a lower source pressure were associated with a tree remaining uninfested. Simulating management efforts, we evaluated how survey radius and annual survey frequency affected infestation levels over time. Greater management efforts stopped or slowed infestations sooner, but sometimes resulted in removing more uninfested, high-risk host trees. This model provides a tool for forecasting ALB spread within forested areas, assessing the probability that trees become newly infested during ongoing infestations, evaluating tradeoffs between early detection and removing high risk trees, and comparing management strategies to guide surveyors.
 
 # Shiny Application Tool
 Please use ShinyApp via R/RStudio on your device. 
@@ -13,16 +13,23 @@ Please use ShinyApp via R/RStudio on your device.
 This novel application was developed for field scientists visualize ALB infestation data and model the infestation data over years. The user may upload their field data and run the various codes to study the spatial relationships of the data, simulate the infestation data provided, and simulate scenarios of the infestations over years. 
 
 ## Step-By-Step Application Instructions
-1.  Download the ZIP folder containing the application codes. The ZIP folder is located in the subfolder in this repository called "R Codes". Once downloaded, unzip the folder. Double click on the R file called "app.R". The code will open in RSTudio.
-2.  In the top right corner of the code block, click "Run App". The application will appear in a new window. Application instructions can be found on the "Introduction" tab of the application.
-3.	Proceed to the tab, “Import Data and Set Parameters”.
-    1.	Set the upper and lower radii. This will be used in the forthcoming calculators. 
-    2.	Upload CSV dataset. Select "Process Data" and wait until the completion pop-up appears. Check the image to the right to ensure that the uploaded data is correct. Download the updated CSV.
-    3.	Run “Spatial Analysis Calculator” by uploading the updated CSV from the previous step. Save the file after complete. If you have already used this calculator and saved the file, upload the spatial results.
-    4.	Run “SP Score Calculator” by uploading the updated CSV and the spatial results file. Save the file after complete. If you have already used this calculator and saved the file, upload the SP score results. Wait until the completion pop-up appears and then select "Run/Confirm SP", which will save the information for later use. Wait until the completion pop-up appears.
-    5.	Run “DBH Calculator” by uploading the updated CSV. Save the file after complete. If you have already used this calculator and saved the file, upload the DBH results. Wait until the completion pop-up appears and then select "Run/Confirm DBH", which will save the information for later use. Wait until the completion pop-up appears.
-    6.	Run “Nearest Neighbor Calculator” by uploading the updated CSV. Save the file after complete. If you have already used this calculator and saved the file, upload the Nearest Neighbor results. Wait until the completion pop-up appears and then select "Run/Confirm NN", which will save the information for later use. Wait until the completion pop-up appears.
-4.	Proceed to the next tab, “Run Simulation”
+1.  Download the ZIP folder containing the application codes. The ZIP folder is located in the subfolder in this repository called "R Codes". Once downloaded, unzip the folder. Double click on the R file called "app.R". The code will open in RStudio.
+2.  In the top right corner of the code block, click "Run App". The application will appear in a new window. Application instructions can be found on the "Getting started" tab of the application.
+3.  Proceed to the tab, "Tree data".
+   1. Upload CSV dataset. Select the units. Select "Process tree data". Check the image to the right to ensure that the uploaded data is correct. Download the updated CSV.
+   2. "BeetlesPresentFirstYear"? Select "Seed from BeetlesPresentFirstYear" only when your file includes the first-year infestation field.
+   3. For visualizations on the results page, choose the background type. This allows user to view the simulations overlaid on GIS images.
+4. Proceed to the tab, "Prepare model inputs".
+    1.	Set the large and small radii, and the survey radius.
+    2.	Run “Spatial analysis” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
+    4.	Run “SP Score” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
+    5.	Run “DBH” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
+    6.	Run “Nearest Neighbor” by selecting "calculate" then "prepare" or upload a saved RDS file if you have already used this calculator.
+    7.	Run "Build neighbor indexes" by selecting "Build neighbor indexes".
+5.	Proceed to the next tab, “Run Simulation”
+
+
+______EDITING IN PROGRESS______
     1.	Set the length of your simulation in years. 
     2.	Set the yearly output plots, as Static (x and y axis are set to one length for all plots over each year) or Dynamic (x and y axis lengths change by zooming in and out at each year).
     3.	Set Beetle generation time (1-3 years).
@@ -31,9 +38,9 @@ This novel application was developed for field scientists visualize ALB infestat
     6.	Set Survey Radius (kilometers).
     7.	Set Removal Preference to 1) infestation density, 2) cost, or 3) random.
     8.	Set Removal Events per Year
-5.	Proceed by clicking on “Generate Proximity Matrix”. Click "Ok" when the procesing pop-up appears, then wait until the completion pop-up appears. Select "Run/Confirm Proximity Matrices" to save the information for use in later steps. Wait until the completion pop-up appears.  
-6.	Proceed by clicking the “Run Simulation” button.
-7.	Proceed to the next tab, “Visualize Simulation Results”.
+6.	Proceed by clicking on “Generate Proximity Matrix”. Click "Ok" when the procesing pop-up appears, then wait until the completion pop-up appears. Select "Run/Confirm Proximity Matrices" to save the information for use in later steps. Wait until the completion pop-up appears.  
+7.	Proceed by clicking the “Run Simulation” button.
+8.	Proceed to the next tab, “Visualize Simulation Results”.
     1.	Select “Generate Visualization Plots”. The output plots from the simulation will appear in this window. The user may also download the figures.
 
 
