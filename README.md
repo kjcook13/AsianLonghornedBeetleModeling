@@ -69,7 +69,7 @@ The R codes for each function file can be found in the ZIP folder of this reposi
     - The code houses all of the source codes. It begins by locating your local folder directory where the code is stored. This also ensures that the outputs are saved to the same folder at later steps. By running this code, the user is running all of the function files sequentially and then running the simulation as the last line of the code.
     - This code also contains the configuration settings. The settings include:
        - Output filename labels
-       - The small and large radii values (default: Short = 0.3048 km (1000ft), Long =  0.6096 km (2000ft)
+       - The small and large radii values (default: Small = 0.3048 km (1000ft), Large =  0.6096 km (2000ft)
        - Visualization settings (Dynamic/static zoom modes; GIS backgrounds; Outlier removal) 
        - Simulation length in years
        - Survey Events per Year
