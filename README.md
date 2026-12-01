@@ -68,8 +68,9 @@ The R codes for each function file can be found in the ZIP folder of this reposi
 1. "ABMProcedure.R"
     - The code houses all of the source codes. It begins by locating your local folder directory where the code is stored. This also ensures that the outputs are saved to the same folder at later steps. By running this code, the user is running all of the function files sequentially and then running the simulation as the last line of the code.
     - This code also contains the configuration settings. The settings include:
-       - The short and long radii values (default: Short = 0.3048 km (1000ft), Long =  0.6096 km (2000ft)
-       - Visualization modes: Static, Dynamic, 
+       - Output filename labels
+       - The small and large radii values (default: Short = 0.3048 km (1000ft), Long =  0.6096 km (2000ft)
+       - Visualization settings (Dynamic/static zoom modes; GIS backgrounds; Outlier removal) 
        - Simulation length in years
        - Survey Events per Year
        - Detection rate per survey
@@ -78,10 +79,11 @@ The R codes for each function file can be found in the ZIP folder of this reposi
        - Beetle Generation Time (1-3 years)
        - Set Removal Preference: Infestation Density, Cost, or Random
        - Removal events per year
+       - Additional outputs 
 2. "Initialize.R"
-    - This function file initializes the agent based model by making sure that all of the necessary packages are installed on the user's R library and sets the storage paths.
+    - This function file initializes the data-driven spatial model by making sure that all of the necessary packages are installed on the user's R library and sets the storage paths.
 3. "Preprocessing.R"
-    - This code reads the users data CSV in the directory, and reformats the file with the correct columns names. It also removes any rows with errors or empty values. The output is an updated CSV file.
+    - This code reads the users data CSV from the directory, and reformats the file with the correct columns names and units. It also removes any rows with errors or empty values. The output is an updated CSV file.
 4. "LambdaCalculator.R"
     - This code computes the spatial analysis of the data points in the user's CSV file. The output is an .rds file containing the spatial analysis.
 6. "SPScoreCalculator.R"
@@ -91,8 +93,8 @@ The R codes for each function file can be found in the ZIP folder of this reposi
 10. "NearestNeighborCalculator.R"
     - This code computes the nearest neighbor analysis of the data points in the user's CSV file. The output is an .rds file containing the nearest neighbor analysis.
 12. "ProxMatrix.R"
-    - This code computes the proximity matrix for the short and long radii, as well as the detection radii defined in the "ABMProcedure.R" code. This code must be run in conjunction with the following "ALB_ABM.R" because the long proximity matrix is usually too large of a file to download. The short proximity matrix is saved to an .rds file. The long proximity matrix and the detection proximity matrix is stored in the user's cache. All outputs are used in the "ALB_ABM.R" code. 
+    - This code computes the proximity matrix for the small and large radii, as well as the survey detection radii defined in the "ABMProcedure.R" code. No outputs are written. Instead, this code must be run in conjunction with the following "ALB_ABM.R".
 14. "ALB_ABM.R"
-    - This code runs the agent based model simulation using all of the files computed in the previous code calculators. The output consists of plots for the agent populations over time and visualizations of the data points over time.
+    - This code runs the data-driven spatial based model simulation using all of the files and indices computed in the previous code calculators. The output consists of plots for the tree populations over time and visualizations of the data points over time.
 
 
